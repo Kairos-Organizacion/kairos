@@ -11,8 +11,8 @@ backend:
     uploadMedia: "Imagen subida: {{path}}"
     deleteMedia: "Imagen borrada: {{path}}"
 
-site_url: https://kairos.netlify.app
-display_url: https://kairos.netlify.app
+site_url: https://kairos-psi.netlify.app
+display_url: https://kairos-psi.netlify.app
 locale: es
 
 media_folder: static/images

@@ -32,7 +32,7 @@ Para sumar a otra persona que publique: invitarla a la organización [Kairos-Org
      Homepage URL: la del sitio. Authorization callback URL: `https://api.netlify.com/auth/done`.
    - Copiar el *Client ID* y generar un *Client secret*.
    - En Netlify: *Project configuration > Security > OAuth > Install provider > GitHub* y pegar los dos datos. (No es la sección "Identity".)
-3. Si la dirección final no es `kairos.netlify.app`, actualizar `baseURL` en `config/_default/hugo.toml` y `site_url` / `display_url` en `static/admin/config.yml`.
+3. Si la dirección final no es `kairos-psi.netlify.app`, actualizar `baseURL` en `config/_default/hugo.toml` y `site_url` / `display_url` en `static/admin/config.yml`.
 4. Dominio propio (opcional): *Domain management* en Netlify.
 
 ## Trabajar localmente

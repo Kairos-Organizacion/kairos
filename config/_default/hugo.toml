@@ -1,4 +1,4 @@
-baseURL = "https://kairos.netlify.app/"
+baseURL = "https://kairos-psi.netlify.app/"
 theme = "blowfish"
 defaultContentLanguage = "es"
 enableRobotsTXT = true
