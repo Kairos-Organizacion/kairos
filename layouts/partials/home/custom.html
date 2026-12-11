@@ -1,0 +1,123 @@
+{{/* Portada de Kairós. Cada bloque aparece sólo si tiene contenido. */}}
+{{ $now := now }}
+
+<section class="k-hero">
+  <p class="k-eyebrow"><span lang="el">καιρός</span> · el tiempo oportuno</p>
+  <h1 class="k-title">{{ site.Title }}</h1>
+  {{ with site.Params.description }}<p class="k-lead">{{ . }}</p>{{ end }}
+  {{ with .Content }}<div class="k-intro">{{ . }}</div>{{ end }}
+  <div class="k-ctas">
+    <a class="k-btn k-btn--primary" href="{{ "grupos/" | relLangURL }}">Grupos de estudio</a>
+    <a class="k-btn" href="{{ "charlas/" | relLangURL }}">Próximas charlas</a>
+  </div>
+</section>
+
+{{/* Charlas: próximas (por fecha del evento) o, si no hay, las últimas */}}
+{{ $charlas := where site.RegularPages "Section" "charlas" }}
+{{ $proximas := slice }}
+{{ range $charlas }}
+  {{ $p := . }}
+  {{ with $p.Params.fecha_evento }}
+    {{ if (time.AsTime .).After $now }}{{ $proximas = $proximas | append $p }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $tituloCharlas := "Próximas charlas" }}
+{{ $listaCharlas := sort $proximas "Params.fecha_evento" }}
+{{ if not $listaCharlas }}
+  {{ $tituloCharlas = "Charlas" }}
+  {{ $listaCharlas = $charlas.ByDate.Reverse }}
+{{ end }}
+{{ with first 3 $listaCharlas }}
+  <section class="k-block">
+    <header class="k-block__head">
+      <h2>{{ $tituloCharlas }}</h2>
+      <a href="{{ "charlas/" | relLangURL }}">Ver todas →</a>
+    </header>
+    <div class="k-grid k-grid--charlas">
+      {{ range . }}
+        {{ $c := . }}
+        <a class="k-charla" href="{{ $c.RelPermalink }}">
+          {{ with $c.Params.featureimage }}
+            {{ with $c.Resources.Get . }}
+              {{ $t := .Resize "600x" }}
+              <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Flyer: {{ $c.Title }}" loading="lazy">
+            {{ end }}
+          {{ end }}
+          <div class="k-charla__body">
+            {{ with $c.Params.fecha_evento }}
+              {{ $t := time.AsTime . }}
+              <p class="k-meta">{{ $t | time.Format ":date_long" }} · {{ $t | time.Format "15:04" }} h</p>
+            {{ end }}
+            <h3>{{ $c.Title }}</h3>
+            {{ with $c.Params.modalidad }}<p class="k-meta">{{ . }}{{ with $c.Params.lugar }} · {{ . }}{{ end }}</p>{{ end }}
+          </div>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{/* Escritos recientes */}}
+{{ with first 3 (where site.RegularPages "Section" "escritos").ByDate.Reverse }}
+  <section class="k-block">
+    <header class="k-block__head">
+      <h2>Escritos</h2>
+      <a href="{{ "escritos/" | relLangURL }}">Ver todos →</a>
+    </header>
+    <div class="k-escritos">
+      {{ range . }}
+        <a class="k-escrito" href="{{ .RelPermalink }}">
+          <p class="k-meta">{{ .Date | time.Format ":date_long" }}</p>
+          <h3>{{ .Title }}</h3>
+          {{ with .Description }}<p class="k-summary">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{/* Videos */}}
+{{ with first 3 (where site.RegularPages "Section" "videos").ByDate.Reverse }}
+  <section class="k-block">
+    <header class="k-block__head">
+      <h2>Videos</h2>
+      <a href="{{ "videos/" | relLangURL }}">Ver todos →</a>
+    </header>
+    <div class="k-grid">
+      {{ range . }}
+        <a class="k-video" href="{{ .RelPermalink }}">
+          <div class="k-video__thumb">
+            {{ with partial "functions/youtube-id.html" . }}
+              <img src="https://i.ytimg.com/vi/{{ . }}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+            {{ end }}
+            <span class="k-play" aria-hidden="true">▶</span>
+          </div>
+          <h3>{{ .Title }}</h3>
+          <p class="k-meta">{{ .Date | time.Format ":date_long" }}</p>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{/* Grupos de estudio (no finalizados) */}}
+{{ $grupos := where (where site.RegularPages "Section" "grupos") "Params.estado" "!=" "Finalizado" }}
+{{ with $grupos }}
+  <section class="k-block">
+    <header class="k-block__head">
+      <h2>Grupos de estudio</h2>
+      <a href="{{ "grupos/" | relLangURL }}">Ver todos →</a>
+    </header>
+    <div class="k-grid">
+      {{ range . }}
+        <a class="k-grupo" href="{{ .RelPermalink }}">
+          {{ with .Params.estado }}<span class="k-badge">{{ . }}</span>{{ end }}
+          <h3>{{ .Title }}</h3>
+          {{ with .Params.horario }}<p class="k-meta">{{ . }}</p>{{ end }}
+          {{ with .Params.modalidad }}<p class="k-meta">{{ . }}</p>{{ end }}
+          {{ with .Description }}<p class="k-summary">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

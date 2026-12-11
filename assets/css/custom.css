@@ -40,3 +40,151 @@
 .prose .kairos-ficha dt, .prose .kairos-ficha dd { margin: 0; padding: 0; line-height: 1.6; }
 .prose .kairos-ficha p.kairos-estado { margin: 0 0 0.75rem; }
 .prose .kairos-flyer img { margin: 0; }
+
+/* ============================================================
+   Kairós · identidad visual (tipografía, portada, tarjetas)
+   ============================================================ */
+:root {
+  --k-display: "EB Garamond", Garamond, Georgia, serif;
+  --k-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --k-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --k-ink: rgb(var(--color-neutral-900));
+  --k-accent: rgb(var(--color-primary-600));
+  --k-line: rgb(var(--color-neutral-200));
+}
+.dark {
+  --k-ink: rgb(var(--color-neutral-50));
+  --k-accent: rgb(var(--color-primary-400));
+  --k-line: rgb(var(--color-neutral-700));
+}
+
+body { font-family: var(--k-ui); }
+
+/* Títulos con serif clásica */
+h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
+#single_header h1, article h2, article h3 {
+  font-family: var(--k-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+#single_header h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.05; }
+
+/* Texto de lectura */
+.article-content, .prose { font-family: var(--k-serif); font-size: 1.12rem; line-height: 1.75; }
+.prose a { color: var(--k-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose blockquote {
+  font-family: var(--k-display); font-size: 1.45rem; font-style: italic; line-height: 1.4;
+  border-left: 2px solid var(--k-accent); color: inherit;
+}
+
+/* Encabezado: menos espacio arriba y logotipo en serif */
+.min-h-\[148px\] { min-height: 88px; }
+.main-menu > a:first-child {
+  font-family: var(--k-display); font-size: 1.7rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.main-menu nav span { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- Portada ---------- */
+.k-hero {
+  position: relative;
+  padding: 3.5rem 0 3rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--k-line);
+}
+.k-eyebrow {
+  font-family: var(--k-ui); font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--k-accent);
+  margin: 0 0 0.75rem;
+}
+.k-title {
+  font-family: var(--k-display); font-weight: 600;
+  font-size: clamp(4rem, 13vw, 8.5rem); line-height: 0.9; letter-spacing: -0.02em;
+  color: var(--k-ink); margin: 0;
+}
+.k-lead {
+  font-family: var(--k-display); font-style: italic; font-weight: 500;
+  font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.3;
+  color: rgb(var(--color-neutral-600)); margin: 1rem 0 0;
+}
+.dark .k-lead { color: rgb(var(--color-neutral-300)); }
+.k-intro { max-width: 40rem; margin-top: 1.5rem; font-family: var(--k-serif); font-size: 1.15rem; line-height: 1.7; }
+.k-intro p { margin: 0 0 0.75rem; }
+.k-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.k-btn {
+  display: inline-block; padding: 0.7rem 1.35rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid currentColor; color: var(--k-ink); text-decoration: none; transition: all .15s;
+}
+.k-btn:hover { background: var(--k-ink); color: rgb(var(--color-neutral)); }
+.k-btn--primary { background: var(--k-accent); border-color: var(--k-accent); color: #fff; }
+.k-btn--primary:hover { background: rgb(var(--color-primary-700)); border-color: rgb(var(--color-primary-700)); color: #fff; }
+
+/* Bloques */
+.k-block { padding: 2.75rem 0 0.5rem; }
+.k-block__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  border-bottom: 1px solid var(--k-line); padding-bottom: 0.6rem; margin-bottom: 1.5rem;
+}
+.k-block__head h2 { font-size: 2.1rem; margin: 0; color: var(--k-ink); }
+.k-block__head a {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--k-accent); text-decoration: none; white-space: nowrap;
+}
+.k-meta {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgb(var(--color-neutral-500)); margin: 0;
+}
+.dark .k-meta { color: rgb(var(--color-neutral-400)); }
+.k-summary { font-family: var(--k-serif); font-size: 1.02rem; line-height: 1.6; margin: 0.5rem 0 0; color: rgb(var(--color-neutral-700)); }
+.dark .k-summary { color: rgb(var(--color-neutral-300)); }
+.k-block h3 { font-size: 1.55rem; line-height: 1.2; margin: 0.35rem 0 0; color: var(--k-ink); }
+
+.k-grid { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.k-grid--charlas { align-items: start; }
+.k-grid a, .k-escritos a { text-decoration: none; color: inherit; }
+
+/* Charla: el flyer entero, sin recortar */
+.k-charla img {
+  width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35); transition: transform .2s;
+}
+.k-charla:hover img { transform: translateY(-3px); }
+.k-charla__body { padding-top: 0.9rem; }
+.k-charla__body .k-meta:first-child { color: var(--k-accent); }
+
+/* Escritos: lista editorial */
+.k-escritos { display: grid; }
+.k-escrito { display: block; padding: 1.25rem 0; border-bottom: 1px solid var(--k-line); }
+.k-escrito:first-child { padding-top: 0; }
+.k-escrito h3 { font-size: 1.9rem; transition: color .15s; }
+.k-escrito:hover h3 { color: var(--k-accent); }
+
+/* Videos */
+.k-video__thumb { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #000; margin-bottom: 0.75rem; }
+.k-video__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s, opacity .3s; opacity: .92; }
+.k-video:hover .k-video__thumb img { transform: scale(1.04); opacity: 1; }
+.k-play {
+  position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; border-radius: 999px;
+  display: grid; place-items: center; padding-left: 0.2rem;
+  background: rgb(255 255 255 / 0.92); color: var(--k-accent); font-size: 1.1rem;
+}
+.k-video h3 { font-size: 1.4rem; }
+
+/* Grupos */
+.k-grupo {
+  display: block; padding: 1.5rem; border: 1px solid var(--k-line); border-radius: 10px;
+  background: rgb(var(--color-neutral-50)); transition: border-color .15s, transform .15s;
+}
+.dark .k-grupo { background: rgb(var(--color-neutral-800)); }
+.k-grupo:hover { border-color: var(--k-accent); transform: translateY(-2px); }
+.k-grupo .k-meta { margin-top: 0.35rem; }
+.k-badge, .kairos-estado {
+  display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px;
+  font-family: var(--k-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  background: rgb(var(--color-primary-100)); color: rgb(var(--color-primary-800));
+}
+.dark .k-badge, .dark .kairos-estado { background: rgb(var(--color-primary-900)); color: rgb(var(--color-primary-200)); }
+
+/* Ficha de charla/grupo con la paleta nueva */
+.kairos-ficha { background: rgb(var(--color-neutral-50)); border-color: var(--k-line); font-family: var(--k-ui); font-size: 1rem; }
+.kairos-boton { background: var(--k-accent); border-radius: 999px; letter-spacing: 0.04em; }

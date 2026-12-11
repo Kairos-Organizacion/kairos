@@ -1,6 +1,6 @@
 # Colores: blowfish, avocado, fire, ocean, forest, princess, neon, bloody,
 # terminal, marvel, noir, autumn, congo, slate, github, one-light
-colorScheme = "slate"
+colorScheme = "kairos"
 defaultAppearance = "light"
 autoSwitchAppearance = true
 enableSearch = true
@@ -16,8 +16,8 @@ enableSearch = true
   showScrollToTop = true
 
 [homepage]
-  layout = "page"
-  showRecent = true
+  layout = "custom"
+  showRecent = false
   showRecentItems = 6
   showMoreLink = false
   cardView = true
