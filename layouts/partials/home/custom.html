@@ -2,14 +2,19 @@
 {{ $now := now }}
 
 <section class="k-hero">
-  <p class="k-eyebrow"><span lang="el">καιρός</span> · el tiempo oportuno</p>
+  {{/* Textos editables desde el panel (Páginas fijas > Inicio) */}}
+  {{ with .Params.eyebrow }}
+    <p class="k-eyebrow">{{ . | replaceRE `([\x{0370}-\x{03FF}\x{1F00}-\x{1FFF}]+)` `<span lang="el">$1</span>` | safeHTML }}</p>
+  {{ end }}
   <h1 class="k-title">{{ site.Title }}</h1>
-  {{ with site.Params.description }}<p class="k-lead">{{ . }}</p>{{ end }}
+  {{ with (.Params.lema | default site.Params.description) }}<p class="k-lead">{{ . }}</p>{{ end }}
   {{ with .Content }}<div class="k-intro">{{ . }}</div>{{ end }}
-  <div class="k-ctas">
-    <a class="k-btn k-btn--primary" href="{{ "grupos/" | relLangURL }}">Grupos de estudio</a>
-    <a class="k-btn" href="{{ "charlas/" | relLangURL }}">Próximas charlas</a>
-  </div>
+  {{ if or .Params.boton1_texto .Params.boton2_texto }}
+    <div class="k-ctas">
+      {{ with .Params.boton1_texto }}<a class="k-btn k-btn--primary" href="{{ $.Params.boton1_link | default "/grupos/" | relLangURL }}">{{ . }}</a>{{ end }}
+      {{ with .Params.boton2_texto }}<a class="k-btn" href="{{ $.Params.boton2_link | default "/charlas/" | relLangURL }}">{{ . }}</a>{{ end }}
+    </div>
+  {{ end }}
 </section>
 
 {{/* Charlas: próximas (por fecha del evento) o, si no hay, las últimas */}}

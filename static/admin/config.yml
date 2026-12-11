@@ -125,9 +125,15 @@ collections:
         name: inicio
         file: content/_index.md
         fields:
-          - { label: Título, name: title, widget: string }
+          - { label: Título del sitio (pestaña del navegador), name: title, widget: string }
           - { label: Descripción (para Google), name: description, widget: string, required: false }
-          - { label: Texto de la portada, name: body, widget: markdown }
+          - { label: Línea chica sobre el título, name: eyebrow, widget: string, required: false, hint: "Ej: καιρός · el tiempo oportuno. Vacío = no se muestra." }
+          - { label: Frase debajo del título, name: lema, widget: string, required: false }
+          - { label: Botón 1 - texto, name: boton1_texto, widget: string, required: false, hint: "Vacío = no se muestra." }
+          - { label: Botón 1 - a dónde lleva, name: boton1_link, widget: string, required: false, hint: "Ej: /grupos/ o /charlas/ o un link completo" }
+          - { label: Botón 2 - texto, name: boton2_texto, widget: string, required: false }
+          - { label: Botón 2 - a dónde lleva, name: boton2_link, widget: string, required: false }
+          - { label: Texto de la portada, name: body, widget: markdown, required: false }
       - label: Nosotros
         name: nosotros
         file: content/nosotros/index.md
