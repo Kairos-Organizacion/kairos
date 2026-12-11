@@ -1,0 +1,13 @@
+/* Kairós · paleta Borravino: sólo cambia el color de acento */
+:root {
+  --color-primary-50: 251, 242, 244;
+  --color-primary-100: 245, 224, 229;
+  --color-primary-200: 234, 190, 201;
+  --color-primary-300: 218, 145, 163;
+  --color-primary-400: 196, 98, 125;
+  --color-primary-500: 164, 62, 92;
+  --color-primary-600: 134, 44, 72;
+  --color-primary-700: 108, 36, 59;
+  --color-primary-800: 85, 29, 48;
+  --color-primary-900: 60, 21, 35;
+}

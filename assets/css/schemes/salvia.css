@@ -1,0 +1,13 @@
+/* Kairós · paleta Salvia (verde): sólo cambia el color de acento */
+:root {
+  --color-primary-50: 244, 247, 244;
+  --color-primary-100: 230, 238, 231;
+  --color-primary-200: 205, 221, 208;
+  --color-primary-300: 166, 196, 173;
+  --color-primary-400: 120, 159, 131;
+  --color-primary-500: 85, 128, 99;
+  --color-primary-600: 66, 103, 79;
+  --color-primary-700: 54, 83, 65;
+  --color-primary-800: 45, 67, 54;
+  --color-primary-900: 33, 49, 40;
+}

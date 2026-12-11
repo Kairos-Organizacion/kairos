@@ -1,0 +1,13 @@
+/* Kairós · paleta Ocre: sólo cambia el color de acento */
+:root {
+  --color-primary-50: 252, 248, 235;
+  --color-primary-100: 247, 237, 205;
+  --color-primary-200: 238, 218, 152;
+  --color-primary-300: 225, 190, 97;
+  --color-primary-400: 208, 160, 55;
+  --color-primary-500: 178, 128, 30;
+  --color-primary-600: 145, 100, 24;
+  --color-primary-700: 115, 79, 22;
+  --color-primary-800: 90, 62, 21;
+  --color-primary-900: 62, 43, 15;
+}

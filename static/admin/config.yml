@@ -134,6 +134,21 @@ collections:
           - { label: Botón 2 - texto, name: boton2_texto, widget: string, required: false }
           - { label: Botón 2 - a dónde lleva, name: boton2_link, widget: string, required: false }
           - { label: Texto de la portada, name: body, widget: markdown, required: false }
+      - label: Apariencia
+        name: apariencia
+        file: data/apariencia.yml
+        fields:
+          - label: Color de acento del sitio
+            name: paleta
+            widget: select
+            default: kairos
+            hint: "Cambia el color de botones, links y detalles en todo el sitio. Los visitantes igual pueden elegir modo claro u oscuro."
+            options:
+              - { label: Terracota, value: kairos }
+              - { label: Salvia (verde), value: salvia }
+              - { label: Tinta (azul), value: tinta }
+              - { label: Borravino, value: borravino }
+              - { label: Ocre, value: ocre }
       - label: Nosotros
         name: nosotros
         file: content/nosotros/index.md
