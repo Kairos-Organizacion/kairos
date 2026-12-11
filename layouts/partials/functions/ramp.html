@@ -1,0 +1,19 @@
+{{/* Mezcla un color #rrggbb con otro (toward) en distintos porcentajes.
+   Recibe: hex, toward y steps (nombre -> proporción 0..1).
+   Devuelve un diccionario nombre -> "r, g, b". */}}
+{{ $a := strings.TrimPrefix "#" .hex }}
+{{ $b := strings.TrimPrefix "#" .toward }}
+{{ $ar := float (int (printf "0x%s" (substr $a 0 2))) }}
+{{ $ag := float (int (printf "0x%s" (substr $a 2 2))) }}
+{{ $ab := float (int (printf "0x%s" (substr $a 4 2))) }}
+{{ $br := float (int (printf "0x%s" (substr $b 0 2))) }}
+{{ $bg := float (int (printf "0x%s" (substr $b 2 2))) }}
+{{ $bb := float (int (printf "0x%s" (substr $b 4 2))) }}
+{{ $out := dict }}
+{{ range $name, $k := .steps }}
+  {{ $r := int (math.Round (add $ar (mul (sub $br $ar) $k))) }}
+  {{ $g := int (math.Round (add $ag (mul (sub $bg $ag) $k))) }}
+  {{ $bl := int (math.Round (add $ab (mul (sub $bb $ab) $k))) }}
+  {{ $out = merge $out (dict $name (printf "%d, %d, %d" $r $g $bl)) }}
+{{ end }}
+{{ return $out }}

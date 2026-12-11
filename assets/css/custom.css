@@ -111,7 +111,7 @@ h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
 .k-intro p { margin: 0 0 0.75rem; }
 .k-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .k-btn {
-  display: inline-block; padding: 0.7rem 1.35rem; border-radius: 999px;
+  display: inline-block; padding: 0.7rem 1.35rem; border-radius: var(--k-btn-radius, 999px);
   font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   border: 1px solid currentColor; color: var(--k-ink); text-decoration: none; transition: all .15s;
 }
@@ -187,4 +187,4 @@ h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
 
 /* Ficha de charla/grupo con la paleta nueva */
 .kairos-ficha { background: rgb(var(--color-neutral-50)); border-color: var(--k-line); font-family: var(--k-ui); font-size: 1rem; }
-.kairos-boton { background: var(--k-accent); border-radius: 999px; letter-spacing: 0.04em; }
+.kairos-boton { background: var(--k-accent); border-radius: var(--k-btn-radius, 999px); letter-spacing: 0.04em; }

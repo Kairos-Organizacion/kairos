@@ -25,6 +25,7 @@ slug:
 
 collections:
   - name: escritos
+    icon: edit_note
     label: Escritos
     label_singular: Escrito
     description: Artículos y textos del grupo.
@@ -48,6 +49,7 @@ collections:
       - { label: Texto, name: body, widget: markdown }
 
   - name: charlas
+    icon: co_present
     label: Charlas
     label_singular: Charla
     description: Flyers y datos de las próximas charlas.
@@ -72,6 +74,7 @@ collections:
       - { label: Descripción, name: body, widget: markdown, required: false }
 
   - name: videos
+    icon: smart_display
     label: Videos
     label_singular: Video
     description: Videos subidos a YouTube (pueden ser "no listados").
@@ -96,6 +99,7 @@ collections:
       - { label: Comentario, name: body, widget: markdown, required: false }
 
   - name: grupos
+    icon: groups
     label: Grupos de estudio
     label_singular: Grupo de estudio
     folder: content/grupos
@@ -119,6 +123,7 @@ collections:
       - { label: Descripción, name: body, widget: markdown }
 
   - name: paginas
+    icon: web
     label: Páginas fijas
     files:
       - label: Inicio
@@ -138,17 +143,48 @@ collections:
         name: apariencia
         file: data/apariencia.yml
         fields:
-          - label: Color de acento del sitio
+          - label: Paleta base
             name: paleta
             widget: select
             default: kairos
-            hint: "Cambia el color de botones, links y detalles en todo el sitio. Los visitantes igual pueden elegir modo claro u oscuro."
+            hint: "Elige el color de acento (botones, links y detalles) de todo el sitio. Si más abajo ponés un color propio, ese tiene prioridad."
             options:
               - { label: Terracota, value: kairos }
               - { label: Salvia (verde), value: salvia }
               - { label: Tinta (azul), value: tinta }
               - { label: Borravino, value: borravino }
               - { label: Ocre, value: ocre }
+          - label: Color propio de acento
+            name: color_acento
+            widget: color
+            required: false
+            hint: "Opcional. Reemplaza a la paleta base. Define el color de botones, links y etiquetas."
+          - label: Color de fondo
+            name: color_fondo
+            widget: color
+            required: false
+            hint: "Opcional. Elegí un tono claro. Sólo afecta al modo claro; el modo oscuro tiene su propio fondo."
+          - label: Color del texto y los títulos
+            name: color_texto
+            widget: color
+            required: false
+            hint: "Opcional. Elegí un tono oscuro que contraste bien con el fondo."
+          - label: Forma de los botones
+            name: botones
+            widget: select
+            default: redondeados
+            options:
+              - { label: Muy redondeados (píldora), value: redondeados }
+              - { label: Levemente redondeados, value: suaves }
+              - { label: Rectos, value: rectos }
+          - label: Tipografía
+            name: tipografia
+            widget: select
+            default: clasica
+            options:
+              - { label: Clásica (Garamond, con serif), value: clasica }
+              - { label: Editorial (Playfair, con serif), value: editorial }
+              - { label: Moderna (sin serif), value: moderna }
       - label: Nosotros
         name: nosotros
         file: content/nosotros/index.md

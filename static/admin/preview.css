@@ -1,25 +1,49 @@
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600&family=Source+Serif+4:wght@400&display=swap");
-body { margin: 0; background: #fbf8f3; color: #1a1713; font-family: "Inter", system-ui, sans-serif; }
-.kp { --acc: rgb(160,62,45); --acc-dark: rgb(132,48,36); --acc-soft: rgb(249,232,226); --acc-soft-ink: rgb(104,39,31);
-      padding: 0 1.5rem 2rem; max-width: 60rem; margin: 0 auto; }
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600&family=Source+Serif+4:wght@400&display=swap");
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; }
+.kp-root { --acc: rgb(160,62,45); --acc-dark: rgb(132,48,36); --acc-soft: rgb(249,232,226); --acc-soft-ink: rgb(104,39,31);
+  background: var(--bg, #fbf8f3); color: var(--ink, #1a1713); min-height: 100vh; }
+.kp { padding: 0 1.5rem 2rem; max-width: 60rem; margin: 0 auto; }
 .kp-nav { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; }
-.kp-logo { font-family: "EB Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; }
+.kp-logo { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-size: 1.5rem; font-weight: 600; }
 .kp-menu { font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 1rem; }
-.kp-hero { padding: 1.75rem 0 2rem; border-bottom: 1px solid #e4ddd0; }
+.kp-hero { padding: 1.75rem 0 2rem; border-bottom: 1px solid var(--line, #e4ddd0); }
 .kp-eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--acc); margin: 0 0 .6rem; }
-.kp-title { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 4.5rem; line-height: .9; letter-spacing: -.02em; margin: 0; }
-.kp-lead { font-family: "EB Garamond", Georgia, serif; font-style: italic; font-size: 1.5rem; line-height: 1.3; color: #5f564a; margin: .8rem 0 0; }
-.kp-intro { max-width: 36rem; margin-top: 1.1rem; font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; line-height: 1.7; }
+.kp-title { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-weight: 600; font-size: 4.5rem; line-height: .9; letter-spacing: -.02em; margin: 0; }
+.kp-lead { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-style: italic; font-size: 1.5rem; line-height: 1.3; color: var(--muted, #5f564a); margin: .8rem 0 0; }
+.kp-intro { max-width: 36rem; margin-top: 1.1rem; font-family: var(--f-serif, "Source Serif 4", Georgia, serif); font-size: 1rem; line-height: 1.7; }
 .kp-intro p { margin: 0 0 .6rem; }
 .kp-ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
-.kp-btn { display: inline-block; padding: .6rem 1.1rem; border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid #1a1713; color: #1a1713; }
+.kp-btn { display: inline-block; padding: .6rem 1.1rem; border-radius: var(--btn-r, 999px); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink, #1a1713); color: var(--ink, #1a1713); }
 .kp-btn--p { background: var(--acc); border-color: var(--acc); color: #fff; }
 .kp-block { padding-top: 1.75rem; }
-.kp-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #e4ddd0; padding-bottom: .5rem; margin-bottom: 1rem; }
-.kp-head h2 { font-family: "EB Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 600; margin: 0; }
+.kp-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line, #e4ddd0); padding-bottom: .5rem; margin-bottom: 1rem; }
+.kp-head h2 { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-size: 1.7rem; font-weight: 600; margin: 0; }
 .kp-head span { font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
-.kp-card { max-width: 18rem; padding: 1.1rem; border: 1px solid #e4ddd0; border-radius: 10px; background: #f8f5ef; }
+.kp-card { max-width: 18rem; padding: 1.1rem; border: 1px solid var(--line, #e4ddd0); border-radius: 10px; background: var(--card, #f8f5ef); }
 .kp-badge { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--acc-soft); color: var(--acc-soft-ink); }
-.kp-card h3 { font-family: "EB Garamond", Georgia, serif; font-size: 1.3rem; margin: .4rem 0 0; }
+.kp-card h3 { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-size: 1.3rem; margin: .4rem 0 0; }
 .kp-meta { font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #7d7364; margin: .3rem 0 0; }
 .kp-note { margin: 1.5rem 0 0; font-size: .72rem; color: #7d7364; }
+
+/* ---------- Páginas de contenido ---------- */
+.kp-page { max-width: 42rem; padding-top: 1.5rem; }
+.kp-crumb { font-size: .75rem; color: var(--muted, #7d7364); margin: 0; }
+.kp-h1 { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-weight: 600; font-size: 2.6rem; line-height: 1.05; margin: .15rem 0 .4rem; }
+.kp-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.kp-tag { font-size: .7rem; padding: .1rem .55rem; border: 1px solid var(--acc); color: var(--acc); border-radius: 6px; }
+.kp-ficha { margin: 1rem 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--line, #e4ddd0); border-radius: 10px; background: var(--card, #f8f5ef); }
+.kp-ficha dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.1rem; margin: 0; font-size: .92rem; }
+.kp-ficha dt { font-weight: 700; } .kp-ficha dd { margin: 0; }
+.kp-estado { display: inline-block; margin: 0 0 .7rem; padding: .15rem .65rem; border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--acc-soft); color: var(--acc-soft-ink); }
+.kp-boton { display: inline-block; margin-top: .9rem; padding: .5rem 1.1rem; border-radius: var(--btn-r, 999px); background: var(--acc); color: #fff; font-size: .85rem; font-weight: 600; }
+.kp-flyer { max-width: 22rem; margin: 0 0 1.5rem; }
+.kp-flyer img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .15); }
+.kp-video { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000; margin: 0 0 1rem; }
+.kp-video img { width: 100%; height: 100%; object-fit: cover; }
+.kp-video--vacio { display: grid; place-items: center; color: #fff; font-size: .85rem; text-align: center; padding: 1rem; }
+.kp-play { position: absolute; inset: 0; margin: auto; width: 3.4rem; height: 3.4rem; border-radius: 999px; display: grid; place-items: center; padding-left: .2rem; background: rgb(255 255 255 / .92); color: var(--acc); }
+.kp-body { font-family: var(--f-serif, "Source Serif 4", Georgia, serif); font-size: 1.05rem; line-height: 1.75; margin-top: 1rem; }
+.kp-body h2, .kp-body h3 { font-family: var(--f-display, "EB Garamond", Georgia, serif); font-weight: 600; line-height: 1.2; }
+.kp-body a { color: var(--acc); }
+.kp-body blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--acc); font-family: var(--f-display, "EB Garamond", Georgia, serif); font-style: italic; font-size: 1.25rem; }
+.kp-body img { max-width: 100%; height: auto; }
