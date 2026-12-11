@@ -1,0 +1,17 @@
+disabled = false
+locale = "es-AR"
+label = "Español"
+weight = 1
+title = "Kairós"
+
+[params]
+  displayName = "ES"
+  isoCode = "es"
+  rtl = false
+  dateFormat = "2 de January de 2006"
+  description = "Grupo de estudio de psicología y psicoanálisis."
+
+  [params.author]
+    name = "Kairós"
+    headline = "Grupo de estudio de psicología y psicoanálisis"
+    # image = "img/logo.png"

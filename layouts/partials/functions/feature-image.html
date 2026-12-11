@@ -1,0 +1,14 @@
+{{/* Igual que el del tema, pero si la página es un video de YouTube sin
+   imagen propia, usa la miniatura del video para la tarjeta. */}}
+{{ $featureImage := .Params.featureimage }}
+{{ if not $featureImage }}
+  {{ range .Translations }}
+    {{ with .Params.featureimage }}{{ $featureImage = . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if not $featureImage }}
+  {{ with partial "functions/youtube-id.html" . }}
+    {{ $featureImage = printf "https://i.ytimg.com/vi/%s/mqdefault.jpg" . }}
+  {{ end }}
+{{ end }}
+{{ return $featureImage }}

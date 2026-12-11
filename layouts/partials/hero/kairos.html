@@ -1,0 +1,15 @@
+{{/* Cabecera propia de Kairós: el video de YouTube arriba del título.
+   Se activa por sección (cascade heroStyle: kairos en el _index.md). */}}
+{{ $p := .Params }}
+
+{{ with partial "functions/youtube-id.html" . }}
+  <div class="kairos-video">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ . }}?rel=0"
+      title="{{ $.Title }}"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+{{ end }}

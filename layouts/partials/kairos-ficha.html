@@ -1,0 +1,32 @@
+{{/* Ficha (fecha, lugar, horario, inscripción) y flyer, debajo del título. */}}
+{{ $p := .Params }}
+
+{{ if or $p.fecha_evento $p.lugar $p.modalidad $p.horario $p.estado $p.inscripcion }}
+  <div class="kairos-ficha">
+    {{ with $p.estado }}<p class="kairos-estado">{{ . }}</p>{{ end }}
+    <dl>
+      {{ with $p.fecha_evento }}
+        {{ $t := time.AsTime . }}
+        <dt>Fecha</dt>
+        <dd>{{ $t | time.Format ":date_full" }}, {{ $t | time.Format "15:04" }} h</dd>
+      {{ end }}
+      {{ with $p.horario }}<dt>Horario</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with $p.modalidad }}<dt>Modalidad</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with $p.lugar }}<dt>Lugar</dt><dd>{{ . }}</dd>{{ end }}
+    </dl>
+    {{ with $p.inscripcion }}
+      <a class="kairos-boton" href="{{ . }}" target="_blank" rel="noopener">Inscribirme</a>
+    {{ end }}
+  </div>
+{{ end }}
+
+{{ if and (eq .Section "charlas") $p.featureimage }}
+  {{ $img := .Resources.Get $p.featureimage | default (resources.Get $p.featureimage) }}
+  {{ with $img }}
+    {{ $show := . }}
+    {{ if gt .Width 1200 }}{{ $show = .Resize "1200x" }}{{ end }}
+    <a class="kairos-flyer" href="{{ .RelPermalink }}" target="_blank" title="Ver flyer en tamaño completo">
+      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="Flyer: {{ $.Title }}">
+    </a>
+  {{ end }}
+{{ end }}

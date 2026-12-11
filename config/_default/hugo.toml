@@ -1,0 +1,19 @@
+baseURL = "https://kairos.netlify.app/"
+theme = "blowfish"
+defaultContentLanguage = "es"
+enableRobotsTXT = true
+summaryLength = 30
+buildDrafts = false
+buildFuture = true
+
+[pagination]
+  pagerSize = 24
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  mainSections = ["escritos", "charlas", "videos"]

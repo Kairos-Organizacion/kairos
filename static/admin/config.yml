@@ -1,0 +1,139 @@
+# Panel de administración de Kairós (Sveltia CMS) → https://<sitio>/admin/
+# Login con GitHub vía el OAuth de Netlify: no poner base_url.
+backend:
+  name: github
+  repo: nahuel-xyam/kairos
+  branch: main
+  commit_messages:
+    create: "Nuevo en {{collection}}: {{slug}}"
+    update: "Editado en {{collection}}: {{slug}}"
+    delete: "Borrado en {{collection}}: {{slug}}"
+    uploadMedia: "Imagen subida: {{path}}"
+    deleteMedia: "Imagen borrada: {{path}}"
+
+site_url: https://kairos.netlify.app
+display_url: https://kairos.netlify.app
+locale: es
+
+media_folder: static/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: escritos
+    label: Escritos
+    label_singular: Escrito
+    description: Artículos y textos del grupo.
+    folder: content/escritos
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Borradores, field: draft, pattern: true }
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    preview_path: "escritos/{{slug}}/"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Resumen, name: description, widget: text, required: false, hint: "Una o dos líneas. Aparece en la tarjeta del artículo." }
+      - { label: Imagen de portada, name: featureimage, widget: image, required: false }
+      - { label: Etiquetas, name: tags, widget: list, required: false, hint: "Separadas por coma. Ej: Freud, clínica" }
+      - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
+      - { label: Texto, name: body, widget: markdown }
+
+  - name: charlas
+    label: Charlas
+    label_singular: Charla
+    description: Flyers y datos de las próximas charlas.
+    folder: content/charlas
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    sortable_fields: [fecha_evento, date, title]
+    summary: "{{title}} · {{fecha_evento | date('DD/MM/YYYY')}}"
+    preview_path: "charlas/{{slug}}/"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Flyer, name: featureimage, widget: image }
+      - { label: Fecha y hora de la charla, name: fecha_evento, widget: datetime }
+      - { label: Modalidad, name: modalidad, widget: select, options: [Presencial, Virtual, Híbrida], required: false }
+      - { label: Lugar, name: lugar, widget: string, required: false, hint: "Dirección, o 'Zoom' si es virtual." }
+      - { label: Link de inscripción, name: inscripcion, widget: string, required: false, hint: "Formulario, WhatsApp, etc. Si queda vacío no aparece el botón." }
+      - { label: Resumen, name: description, widget: text, required: false }
+      - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
+      - { label: Descripción, name: body, widget: markdown, required: false }
+
+  - name: videos
+    label: Videos
+    label_singular: Video
+    description: Videos subidos a YouTube (pueden ser "no listados").
+    folder: content/videos
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    preview_path: "videos/{{slug}}/"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - label: Link de YouTube
+        name: youtube
+        widget: string
+        hint: "Pegá el link del video, ej: https://www.youtube.com/watch?v=... o https://youtu.be/..."
+        pattern: ['(youtube\.com|youtu\.be)/', "Tiene que ser un link de YouTube"]
+      - { label: Fecha, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Resumen, name: description, widget: text, required: false }
+      - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
+      - { label: Comentario, name: body, widget: markdown, required: false }
+
+  - name: grupos
+    label: Grupos de estudio
+    label_singular: Grupo de estudio
+    folder: content/grupos
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    summary: "{{title}} · {{estado}}"
+    preview_path: "grupos/{{slug}}/"
+    fields:
+      - { label: Nombre del grupo, name: title, widget: string }
+      - { label: Estado, name: estado, widget: select, options: [Inscripción abierta, En curso, Próximamente, Finalizado] }
+      - { label: Modalidad, name: modalidad, widget: select, options: [Presencial, Virtual, Híbrida], required: false }
+      - { label: Día y horario, name: horario, widget: string, required: false, hint: "Ej: Martes de 19 a 20:30 h, quincenal" }
+      - { label: Lugar, name: lugar, widget: string, required: false }
+      - { label: Link de inscripción, name: inscripcion, widget: string, required: false }
+      - { label: Resumen, name: description, widget: text, required: false }
+      - { label: Imagen, name: featureimage, widget: image, required: false }
+      - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
+      - { label: Descripción, name: body, widget: markdown }
+
+  - name: paginas
+    label: Páginas fijas
+    files:
+      - label: Inicio
+        name: inicio
+        file: content/_index.md
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: Descripción (para Google), name: description, widget: string, required: false }
+          - { label: Texto de la portada, name: body, widget: markdown }
+      - label: Nosotros
+        name: nosotros
+        file: content/nosotros/index.md
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: showDate, name: showDate, widget: hidden, default: false }
+          - { label: showReadingTime, name: showReadingTime, widget: hidden, default: false }
+          - { label: showBreadcrumbs, name: showBreadcrumbs, widget: hidden, default: false }
+          - { label: Texto, name: body, widget: markdown }

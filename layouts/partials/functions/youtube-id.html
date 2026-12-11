@@ -1,0 +1,12 @@
+{{/* Devuelve el ID de YouTube a partir del link que se pegó en el panel
+   (youtube.com/watch?v=, youtu.be/, /shorts/, /live/, /embed/ o el ID solo). */}}
+{{ $id := "" }}
+{{ with .Params.youtube }}
+  {{ $url := strings.TrimSpace . }}
+  {{ with findRESubmatch `(?:v=|youtu\.be/|embed/|shorts/|live/)([A-Za-z0-9_-]{11})` $url 1 }}
+    {{ $id = index (index . 0) 1 }}
+  {{ else }}
+    {{ if findRE `^[A-Za-z0-9_-]{11}$` $url }}{{ $id = $url }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $id }}

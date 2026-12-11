@@ -1,0 +1,24 @@
+[[main]]
+  name = "Escritos"
+  pageRef = "escritos"
+  weight = 10
+
+[[main]]
+  name = "Charlas"
+  pageRef = "charlas"
+  weight = 20
+
+[[main]]
+  name = "Videos"
+  pageRef = "videos"
+  weight = 30
+
+[[main]]
+  name = "Grupos de estudio"
+  pageRef = "grupos"
+  weight = 40
+
+[[main]]
+  name = "Nosotros"
+  pageRef = "nosotros"
+  weight = 50

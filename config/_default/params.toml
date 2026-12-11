@@ -1,0 +1,53 @@
+# Colores: blowfish, avocado, fire, ocean, forest, princess, neon, bloody,
+# terminal, marvel, noir, autumn, congo, slate, github, one-light
+colorScheme = "slate"
+defaultAppearance = "light"
+autoSwitchAppearance = true
+enableSearch = true
+
+[header]
+  layout = "fixed-fill-blur"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "page"
+  showRecent = true
+  showRecentItems = 6
+  showMoreLink = false
+  cardView = true
+  cardViewScreenWidth = false
+
+[article]
+  showDate = true
+  showAuthor = false
+  showHero = false
+  showBreadcrumbs = true
+  showDraftLabel = true
+  showHeadingAnchors = false
+  showPagination = true
+  showReadingTime = true
+  showWordCount = false
+  showTaxonomies = true
+  showTableOfContents = false
+  showZenMode = false
+
+[list]
+  showBreadcrumbs = false
+  showSummary = true
+  showCards = true
+  cardView = true
+  groupByYear = false
+  orderByWeight = false
+
+[taxonomy]
+  cardView = true
+
+[term]
+  cardView = true
+  groupByYear = false

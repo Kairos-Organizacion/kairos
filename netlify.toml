@@ -1,0 +1,11 @@
+[build]
+  command = "hugo --gc --minify -b $URL"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.171.0"
+  HUGO_ENV = "production"
+  TZ = "America/Argentina/Buenos_Aires"
+
+[context.deploy-preview]
+  command = "hugo --gc --minify --buildDrafts -b $DEPLOY_PRIME_URL"
