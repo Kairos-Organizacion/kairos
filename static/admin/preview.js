@@ -143,7 +143,7 @@
           d.estado ? h('p', { className: 'kp-estado' }, d.estado) : null,
           filas.length ? h('dl', {}, filas) : null,
           d.inscripcion ? h('span', { className: 'kp-boton' }, 'Inscribirme') : null) : null,
-        tipo === 'charlas' && d.featureimage ? h('div', { className: 'kp-flyer' }, props.widgetFor('featureimage')) : null,
+        (tipo === 'charlas' || tipo === 'grupos') && d.featureimage ? h('div', { className: 'kp-flyer' }, props.widgetFor('featureimage')) : null,
         h('div', { className: 'kp-body' }, props.widgetFor('body')),
         h('p', { className: 'kp-note' }, 'Vista aproximada de la página.'))));
   }

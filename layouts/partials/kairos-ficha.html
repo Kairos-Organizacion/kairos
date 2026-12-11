@@ -20,7 +20,7 @@
   </div>
 {{ end }}
 
-{{ if and (eq .Section "charlas") $p.featureimage }}
+{{ if and (in (slice "charlas" "grupos") .Section) $p.featureimage }}
   {{ $img := .Resources.Get $p.featureimage | default (resources.Get $p.featureimage) }}
   {{ with $img }}
     {{ $show := . }}
