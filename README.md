@@ -22,7 +22,7 @@ Cada entrada es una carpeta con un `index.md` y sus imágenes al lado. Las entra
 2. Elegir la sección, **Nuevo**, completar y **Guardar**.
 3. En 1-2 minutos aparece en la web.
 
-Para sumar a otra persona que publique: agregarla como colaboradora del repo en GitHub (Settings > Collaborators). Entra con su propia cuenta.
+Para sumar a otra persona que publique: invitarla a la organización [Kairos-Organizacion](https://github.com/Kairos-Organizacion) en GitHub (*People > Invite member*) y darle acceso de escritura al repo `kairos`. Entra al panel con su propia cuenta.
 
 ## Puesta en marcha (una sola vez)
 
@@ -38,7 +38,7 @@ Para sumar a otra persona que publique: agregarla como colaboradora del repo en 
 ## Trabajar localmente
 
 ```bash
-git clone --recurse-submodules git@github.com:nahuel-xyam/kairos.git
+git clone --recurse-submodules git@github.com:Kairos-Organizacion/kairos.git
 cd kairos
 hugo server        # http://localhost:1313
 ```

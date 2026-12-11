@@ -2,7 +2,7 @@
 # Login con GitHub vía el OAuth de Netlify: no poner base_url.
 backend:
   name: github
-  repo: nahuel-xyam/kairos
+  repo: Kairos-Organizacion/kairos
   branch: main
   commit_messages:
     create: "Nuevo en {{collection}}: {{slug}}"
