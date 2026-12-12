@@ -1,9 +1,10 @@
 # Panel de administración de Kairós (Sveltia CMS) → https://<sitio>/admin/
-# Login con GitHub vía el OAuth de Netlify: no poner base_url.
+# Login con GitHub App vía el servicio de Sveltia en Cloudflare (base_url).
 backend:
   name: github
   repo: Kairos-Organizacion/kairos
   branch: main
+  base_url: https://sveltia-cms-auth.grupo-psi.workers.dev
   commit_messages:
     create: "Nuevo en {{collection}}: {{slug}}"
     update: "Editado en {{collection}}: {{slug}}"
