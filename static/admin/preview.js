@@ -117,9 +117,10 @@
     if (tipo === 'charlas') fila('Fecha', fechaLarga(d.fecha_evento, true));
     if (tipo === 'grupos') fila('Horario', d.horario);
     if (tipo === 'recomendaciones') { fila('Tipo', d.tipo); fila('Autor/a', d.autor); fila('Año', d.anio); }
+    if (tipo === 'escritos') fila('Autor/a', d.autor);
     fila('Modalidad', d.modalidad);
     fila('Lugar', d.lugar);
-    var hayFicha = (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones') && (filas.length || d.estado || d.inscripcion || d.enlace);
+    var hayFicha = (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones' || tipo === 'escritos') && (filas.length || d.estado || d.inscripcion || d.enlace);
 
     var video = null;
     if (tipo === 'videos') {

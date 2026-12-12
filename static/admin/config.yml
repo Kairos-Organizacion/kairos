@@ -42,6 +42,7 @@ collections:
     preview_path: "escritos/{{slug}}/"
     fields:
       - { label: Título, name: title, widget: string }
+      - { label: Autor/a, name: autor, widget: string, required: false, hint: "Quién lo escribió. Si queda vacío no se muestra." }
       - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
       - { label: Resumen, name: description, widget: text, required: false, hint: "Una o dos líneas. Aparece en la tarjeta del artículo." }
       - { label: Imagen de portada, name: featureimage, widget: image, required: false }
