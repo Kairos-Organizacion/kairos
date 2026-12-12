@@ -1,7 +1,12 @@
 {{/* Ficha (fecha, lugar, horario, inscripción) y flyer, debajo del título. */}}
 {{ $p := .Params }}
 
-{{ if or $p.fecha_evento $p.lugar $p.modalidad $p.horario $p.estado $p.inscripcion $p.tipo $p.autor $p.anio $p.enlace }}
+{{ if and $p.autor (eq .Section "escritos") }}
+  {{ $rot := $p.autor_rotulo | default "Autor" }}
+  <p class="kairos-autor"><em>{{ if ne $rot "Sin rótulo" }}{{ $rot }}: {{ end }}{{ $p.autor }}</em></p>
+{{ end }}
+
+{{ if or $p.fecha_evento $p.lugar $p.modalidad $p.horario $p.estado $p.inscripcion $p.tipo (and $p.autor (ne .Section "escritos")) $p.anio $p.enlace }}
   <div class="kairos-ficha">
     {{ with $p.estado }}<p class="kairos-estado">{{ . }}</p>{{ end }}
     <dl>
@@ -11,7 +16,7 @@
         <dd>{{ $t | time.Format ":date_full" }}, {{ $t | time.Format "15:04" }} h</dd>
       {{ end }}
       {{ with $p.tipo }}<dt>Tipo</dt><dd>{{ . }}</dd>{{ end }}
-      {{ with $p.autor }}<dt>{{ if eq $p.tipo "Película" }}Dirección{{ else }}Autor/a{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with $p.autor }}{{ if ne $.Section "escritos" }}<dt>{{ if eq $p.tipo "Película" }}Dirección{{ else }}Autor/a{{ end }}</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
       {{ with $p.anio }}<dt>Año</dt><dd>{{ . }}</dd>{{ end }}
       {{ with $p.horario }}<dt>Horario</dt><dd>{{ . }}</dd>{{ end }}
       {{ with $p.modalidad }}<dt>Modalidad</dt><dd>{{ . }}</dd>{{ end }}

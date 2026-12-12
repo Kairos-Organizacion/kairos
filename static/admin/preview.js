@@ -117,10 +117,9 @@
     if (tipo === 'charlas') fila('Fecha', fechaLarga(d.fecha_evento, true));
     if (tipo === 'grupos') fila('Horario', d.horario);
     if (tipo === 'recomendaciones') { fila('Tipo', d.tipo); fila('Autor/a', d.autor); fila('Año', d.anio); }
-    if (tipo === 'escritos') fila('Autor/a', d.autor);
     fila('Modalidad', d.modalidad);
     fila('Lugar', d.lugar);
-    var hayFicha = (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones' || tipo === 'escritos') && (filas.length || d.estado || d.inscripcion || d.enlace);
+    var hayFicha = (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones') && (filas.length || d.estado || d.inscripcion || d.enlace);
 
     var video = null;
     if (tipo === 'videos') {
@@ -140,6 +139,7 @@
         h('p', { className: 'kp-crumb' }, SECCIONES[tipo] + ' /'),
         h('h1', { className: 'kp-h1' }, d.title || 'Sin título'),
         mostrarFecha && d.date ? h('p', { className: 'kp-meta' }, fechaLarga(d.date, false)) : null,
+        tipo === 'escritos' && d.autor ? h('p', { className: 'kp-autor' }, h('em', {}, (d.autor_rotulo === 'Sin rótulo' ? '' : (d.autor_rotulo || 'Autor') + ': ') + d.autor)) : null,
         tags.length ? h('div', { className: 'kp-tags' }, tags) : null,
         hayFicha ? h('div', { className: 'kp-ficha' },
           d.estado ? h('p', { className: 'kp-estado' }, d.estado) : null,

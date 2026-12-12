@@ -42,7 +42,8 @@ collections:
     preview_path: "escritos/{{slug}}/"
     fields:
       - { label: Título, name: title, widget: string }
-      - { label: Autor/a, name: autor, widget: string, required: false, hint: "Quién lo escribió. Si queda vacío no se muestra." }
+      - { label: Autor/a (nombre), name: autor, widget: string, required: false, hint: "Quién lo escribió. Si queda vacío no se muestra." }
+      - { label: Cómo mostrarlo, name: autor_rotulo, widget: select, options: [Autor, Autora, Sin rótulo], default: Autor, required: false, hint: "Autor: Nombre · Autora: Nombre · Sin rótulo: solo el nombre." }
       - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
       - { label: Resumen, name: description, widget: text, required: false, hint: "Una o dos líneas. Aparece en la tarjeta del artículo." }
       - { label: Imagen de portada, name: featureimage, widget: image, required: false }

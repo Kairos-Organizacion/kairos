@@ -34,6 +34,8 @@
 .kairos-boton:hover { background: rgb(var(--color-primary-500)); }
 
 .kairos-flyer { display: block; max-width: 36rem; margin: 0 0 2rem; }
+.kairos-autor { margin: 0 0 1.25rem; }
+.prose .kairos-autor { margin: 0 0 1.25rem; }
 .kairos-flyer--portada { max-width: 18rem; }
 .kairos-flyer img { width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); }
 

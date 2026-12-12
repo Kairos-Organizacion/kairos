@@ -47,3 +47,5 @@ body { margin: 0; font-family: "Inter", system-ui, sans-serif; }
 .kp-body a { color: var(--acc); }
 .kp-body blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--acc); font-family: var(--f-display, "EB Garamond", Georgia, serif); font-style: italic; font-size: 1.25rem; }
 .kp-body img { max-width: 100%; height: auto; }
+
+.kp-autor { margin: 0 0 1.1rem; }
