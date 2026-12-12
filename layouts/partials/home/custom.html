@@ -107,7 +107,7 @@
 
 {{/* Grupos de estudio (no finalizados) */}}
 {{ $grupos := where (where site.RegularPages "Section" "grupos") "Params.estado" "!=" "Finalizado" }}
-{{ with $grupos }}
+{{ with first 3 $grupos }}
   <section class="k-block">
     <header class="k-block__head">
       <h2>Grupos de estudio</h2>
@@ -121,6 +121,32 @@
           {{ with .Params.horario }}<p class="k-meta">{{ . }}</p>{{ end }}
           {{ with .Params.modalidad }}<p class="k-meta">{{ . }}</p>{{ end }}
           {{ with .Description }}<p class="k-summary">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{/* Recomendaciones */}}
+{{ with first 3 (where site.RegularPages "Section" "recomendaciones").ByDate.Reverse }}
+  <section class="k-block">
+    <header class="k-block__head">
+      <h2>Recomendaciones</h2>
+      <a href="{{ "recomendaciones/" | relLangURL }}">Ver todas →</a>
+    </header>
+    <div class="k-grid">
+      {{ range . }}
+        {{ $r := . }}
+        <a class="k-reco" href="{{ $r.RelPermalink }}">
+          {{ with $r.Params.tipo }}<span class="k-badge">{{ . }}</span>{{ end }}
+          {{ with $r.Params.featureimage }}
+            {{ with $r.Resources.Get . }}
+              {{ $t := .Resize "600x" }}
+              <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $r.Title }}" loading="lazy">
+            {{ end }}
+          {{ end }}
+          <h3>{{ $r.Title }}</h3>
+          {{ with $r.Params.autor }}<p class="k-meta">{{ . }}</p>{{ end }}
         </a>
       {{ end }}
     </div>

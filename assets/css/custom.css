@@ -142,7 +142,7 @@ h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
 .dark .k-summary { color: rgb(var(--color-neutral-300)); }
 .k-block h3 { font-size: 1.55rem; line-height: 1.2; margin: 0.35rem 0 0; color: var(--k-ink); }
 
-.k-grid { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.k-grid { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
 .k-grid--charlas { align-items: start; }
 .k-grid a, .k-escritos a { text-decoration: none; color: inherit; }
 
@@ -159,7 +159,7 @@ h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
 .k-escritos { display: grid; }
 .k-escrito { display: block; padding: 1.25rem 0; border-bottom: 1px solid var(--k-line); }
 .k-escrito:first-child { padding-top: 0; }
-.k-escrito h3 { font-size: 1.9rem; transition: color .15s; }
+.k-escrito h3 { font-size: 1.4rem; transition: color .15s; }
 .k-escrito:hover h3 { color: var(--k-accent); }
 
 /* Videos */
@@ -199,3 +199,36 @@ h1, h2, h3, .prose h1, .prose h2, .prose h3, .prose h4,
 .article-link--card:has(a[href^="/charlas/"]) .thumbnail_card img {
   position: static !important; inset: auto !important; height: auto !important; object-fit: contain !important;
 }
+
+/* Texto justificado en el cuerpo de Escritos y Recomendaciones */
+article:has(.kairos-seccion--escritos) .article-content :is(p, li, blockquote),
+article:has(.kairos-seccion--recomendaciones) .article-content :is(p, li, blockquote) {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Portada: cuántos ítems se ven según el ancho (celular 1, tablet 2, escritorio 3) */
+@media (min-width: 768px) { .k-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .k-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767.98px) {
+  .k-grid > :nth-child(n+2), .k-escritos > :nth-child(n+2) { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .k-grid > :nth-child(n+3), .k-escritos > :nth-child(n+3) { display: none; }
+}
+
+/* Recomendaciones en la portada: tarjeta con el mismo borde que los grupos */
+.k-reco {
+  display: block; padding: 1.5rem; border: 0; border-radius: 10px;
+  background: rgb(var(--color-neutral-50)); text-decoration: none; color: inherit;
+  transition: transform .15s;
+}
+.dark .k-reco { background: rgb(var(--color-neutral-800)); }
+.k-reco:hover { transform: translateY(-2px); }
+.k-reco img { display: block; width: 100%; height: auto; max-height: 16rem; object-fit: contain; object-position: left; border-radius: 4px; margin: 0.9rem 0 0; }
+.k-reco h3 { font-size: 1.3rem; margin-top: 0.9rem; }
+.k-reco .k-meta { margin-top: 0.35rem; }
+
+/* Escritos: un punto delante del título para distinguirlo del título de la sección */
+.k-escrito h3::before { content: "•"; color: var(--k-accent); margin-right: 0.55rem; }

@@ -1,5 +1,6 @@
 {{/* Ficha (fecha, lugar, horario, inscripción) y flyer, debajo del título. */}}
 {{ $p := .Params }}
+<span class="kairos-seccion kairos-seccion--{{ .Section }}" hidden></span>
 
 {{ if and $p.autor (eq .Section "escritos") }}
   {{ $rot := $p.autor_rotulo | default "Autor" }}
