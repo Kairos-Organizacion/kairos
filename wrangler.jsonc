@@ -1,0 +1,10 @@
+{
+  // Hosting en Cloudflare (Workers con archivos estáticos). Sirve la carpeta
+  // que genera Hugo. El nombre tiene que coincidir con el del proyecto en Cloudflare.
+  "name": "kairos",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
