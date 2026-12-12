@@ -16,4 +16,4 @@ buildFuture = true
   home = ["HTML", "RSS", "JSON"]
 
 [params]
-  mainSections = ["escritos", "charlas", "videos"]
+  mainSections = ["escritos", "charlas", "videos", "recomendaciones"]

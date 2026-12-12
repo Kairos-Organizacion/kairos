@@ -47,7 +47,7 @@
     return h('div', { className: 'kp-root', style: style }, h('div', { className: 'kp' },
       h('div', { className: 'kp-nav' },
         h('span', { className: 'kp-logo' }, 'Kairós'),
-        h('span', { className: 'kp-menu' }, h('span', {}, 'Escritos'), h('span', {}, 'Charlas'), h('span', {}, 'Videos'), h('span', {}, 'Grupos'), h('span', {}, 'Nosotros'))),
+        h('span', { className: 'kp-menu' }, h('span', {}, 'Escritos'), h('span', {}, 'Charlas'), h('span', {}, 'Videos'), h('span', {}, 'Grupos'), h('span', {}, 'Recomendaciones'), h('span', {}, 'Nosotros'))),
       h('div', { className: 'kp-hero' },
         opts.eyebrow ? h('p', { className: 'kp-eyebrow' }, opts.eyebrow) : null,
         h('h1', { className: 'kp-title' }, 'Kairós'),
@@ -105,10 +105,10 @@
   function navbar() {
     return h('div', { className: 'kp-nav' },
       h('span', { className: 'kp-logo' }, 'Kairós'),
-      h('span', { className: 'kp-menu' }, h('span', {}, 'Escritos'), h('span', {}, 'Charlas'), h('span', {}, 'Videos'), h('span', {}, 'Grupos'), h('span', {}, 'Nosotros')));
+      h('span', { className: 'kp-menu' }, h('span', {}, 'Escritos'), h('span', {}, 'Charlas'), h('span', {}, 'Videos'), h('span', {}, 'Grupos'), h('span', {}, 'Recomendaciones'), h('span', {}, 'Nosotros')));
   }
 
-  var SECCIONES = { escritos: 'Escritos', charlas: 'Charlas', videos: 'Videos', grupos: 'Grupos de estudio' };
+  var SECCIONES = { escritos: 'Escritos', charlas: 'Charlas', videos: 'Videos', grupos: 'Grupos de estudio', recomendaciones: 'Recomendaciones' };
 
   function pagina(tipo, props) {
     var d = datos(props.entry);
@@ -116,9 +116,10 @@
     function fila(k, v) { if (v) filas.push(h('dt', {}, k), h('dd', {}, v)); }
     if (tipo === 'charlas') fila('Fecha', fechaLarga(d.fecha_evento, true));
     if (tipo === 'grupos') fila('Horario', d.horario);
+    if (tipo === 'recomendaciones') { fila('Tipo', d.tipo); fila('Autor/a', d.autor); fila('Año', d.anio); }
     fila('Modalidad', d.modalidad);
     fila('Lugar', d.lugar);
-    var hayFicha = (tipo === 'charlas' || tipo === 'grupos') && (filas.length || d.estado || d.inscripcion);
+    var hayFicha = (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones') && (filas.length || d.estado || d.inscripcion || d.enlace);
 
     var video = null;
     if (tipo === 'videos') {
@@ -142,8 +143,9 @@
         hayFicha ? h('div', { className: 'kp-ficha' },
           d.estado ? h('p', { className: 'kp-estado' }, d.estado) : null,
           filas.length ? h('dl', {}, filas) : null,
-          d.inscripcion ? h('span', { className: 'kp-boton' }, 'Inscribirme') : null) : null,
-        (tipo === 'charlas' || tipo === 'grupos') && d.featureimage ? h('div', { className: 'kp-flyer' }, props.widgetFor('featureimage')) : null,
+          d.inscripcion ? h('span', { className: 'kp-boton' }, 'Inscribirme') : null,
+          d.enlace ? h('span', { className: 'kp-boton' }, 'Ver más') : null) : null,
+        (tipo === 'charlas' || tipo === 'grupos' || tipo === 'recomendaciones') && d.featureimage ? h('div', { className: 'kp-flyer' }, props.widgetFor('featureimage')) : null,
         h('div', { className: 'kp-body' }, props.widgetFor('body')),
         h('p', { className: 'kp-note' }, 'Vista aproximada de la página.'))));
   }
@@ -159,7 +161,7 @@
   CMS.registerPreviewStyle('/admin/preview.css');
   CMS.registerPreviewTemplate('inicio', segura(PreviewInicio));
   CMS.registerPreviewTemplate('apariencia', segura(PreviewApariencia));
-  ['escritos', 'charlas', 'videos', 'grupos'].forEach(function (tipo) {
+  ['escritos', 'charlas', 'videos', 'grupos', 'recomendaciones'].forEach(function (tipo) {
     CMS.registerPreviewTemplate(tipo, segura(function (props) { return pagina(tipo, props); }));
   });
 })();

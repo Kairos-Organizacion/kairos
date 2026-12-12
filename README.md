@@ -1,8 +1,8 @@
 # Kairós
 
-Web del grupo de estudio Kairós. Hecha con [Hugo](https://gohugo.io) + el tema [Blowfish](https://blowfish.page), con panel de carga en `/admin` ([Sveltia CMS](https://sveltiacms.app)) y publicada en Netlify.
+Web del grupo de estudio Kairós. Hecha con [Hugo](https://gohugo.io) + el tema [Blowfish](https://blowfish.page), con panel de carga en `/admin` ([Sveltia CMS](https://sveltiacms.app)) y publicada en Cloudflare (Workers).
 
-No hay base de datos ni servidor: los contenidos son archivos de texto en este repo. Cuando se publica algo desde el panel, se guarda acá y Netlify rehace la web sola en 1-2 minutos.
+No hay base de datos ni servidor: los contenidos son archivos de texto en este repo. Cuando se publica algo desde el panel, se guarda acá y Cloudflare rehace la web sola en 1-2 minutos.
 
 ## Secciones
 
@@ -12,9 +12,10 @@ No hay base de datos ni servidor: los contenidos son archivos de texto en este r
 | Charlas | Flyer + fecha, lugar, modalidad, link de inscripción | `content/charlas/` |
 | Videos | Link de YouTube (puede ser "no listado"); se ve embebido | `content/videos/` |
 | Grupos de estudio | Estado, horario, modalidad, inscripción | `content/grupos/` |
+| Recomendaciones | Libros, películas, series, etc. con portada, autor/a y link | `content/recomendaciones/` |
 | Nosotros / Inicio | Páginas fijas | `content/nosotros/`, `content/_index.md` |
 
-Cada entrada es una carpeta con un `index.md` y sus imágenes al lado. Las entradas que dicen "(ejemplo)" están para ver cómo queda: se borran desde el panel cuando haya contenido real.
+Cada entrada es una carpeta con un `index.md` y sus imágenes al lado. Todo se carga y se borra desde el panel.
 
 ## Publicar desde el panel
 
@@ -26,14 +27,14 @@ Para sumar a otra persona que publique: invitarla a la organización [Kairos-Org
 
 ## Puesta en marcha (una sola vez)
 
-1. **Netlify**: *Add new project > Import from Git >* elegir este repo. Netlify lee `netlify.toml` (no hay que tocar nada). Opcional: cambiar el nombre del sitio en *Project configuration*.
-2. **Login de GitHub para el panel**:
-   - En GitHub: *Settings > Developer settings > OAuth Apps > New OAuth App*.
-     Homepage URL: la del sitio. Authorization callback URL: `https://api.netlify.com/auth/done`.
-   - Copiar el *Client ID* y generar un *Client secret*.
-   - En Netlify: *Project configuration > Security > OAuth > Install provider > GitHub* y pegar los dos datos. (No es la sección "Identity".)
-3. Si la dirección final no es `kairos.grupo-psi.workers.dev`, actualizar `baseURL` en `config/_default/hugo.toml` y `site_url` / `display_url` en `static/admin/config.yml`.
-4. Dominio propio (opcional): *Domain management* en Netlify.
+1. **Cloudflare**: *Workers & Pages > Create > Import a repository* y elegir este repo. Nombre del proyecto: `kairos` (tiene que coincidir con `wrangler.jsonc`). Build command: `hugo --gc --minify`. Deploy command: `npx wrangler deploy`. Variable de build: `HUGO_VERSION=0.171.0`. En *Settings > Domains & Routes* dejar activo el dominio `workers.dev`.
+2. **Login de GitHub para el panel** (servicio [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth), un Worker aparte en Cloudflare):
+   - Desplegar el Worker `sveltia-cms-auth` con la variable `ALLOWED_DOMAINS` = dominio del sitio (sin `https://`).
+   - En GitHub, en la organización: *Settings > Developer settings > GitHub Apps > New GitHub App*. Callback URL: `https://sveltia-cms-auth.grupo-psi.workers.dev/callback`. Permisos de repositorio: Contents (lectura y escritura), Pull requests (lectura y escritura). Webhook desactivado. Instalarla sólo en el repo `kairos`.
+   - Copiar el *Client ID* y generar un *Client secret*; cargarlos en el Worker (*Settings > Variables and Secrets*) como `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET` (este último como Secret).
+   - `base_url` en `static/admin/config.yml` apunta a ese Worker.
+3. Si la dirección final no es `kairos.grupo-psi.workers.dev`, actualizar `baseURL` en `config/_default/hugo.toml`, `site_url` / `display_url` en `static/admin/config.yml`, `ALLOWED_DOMAINS` del Worker y la callback de la GitHub App.
+4. Dominio propio (opcional): *Settings > Domains & Routes > Add* en el proyecto `kairos`, y actualizar lo del punto 3.
 
 ## Trabajar localmente
 

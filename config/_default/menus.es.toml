@@ -19,6 +19,11 @@
   weight = 40
 
 [[main]]
+  name = "Recomendaciones"
+  pageRef = "recomendaciones"
+  weight = 45
+
+[[main]]
   name = "Nosotros"
   pageRef = "nosotros"
   weight = 50

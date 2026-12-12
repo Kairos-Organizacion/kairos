@@ -123,6 +123,31 @@ collections:
       - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
       - { label: Descripción, name: body, widget: markdown }
 
+  - name: recomendaciones
+    icon: auto_stories
+    label: Recomendaciones
+    label_singular: Recomendación
+    description: Libros, películas, series y otras cosas que recomiendan.
+    folder: content/recomendaciones
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{tipo}}"
+    preview_path: "recomendaciones/{{slug}}/"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Tipo, name: tipo, widget: select, options: [Libro, Película, Serie, Documental, Podcast, Artículo, Otro] }
+      - { label: Autor/a o director/a, name: autor, widget: string, required: false }
+      - { label: Año, name: anio, widget: string, required: false }
+      - { label: Portada o afiche, name: featureimage, widget: image, required: false }
+      - { label: Link, name: enlace, widget: string, required: false, hint: "Dónde verla/leerla o más info. Si queda vacío no aparece el botón." }
+      - { label: Resumen, name: description, widget: text, required: false, hint: "Una o dos líneas. Aparece en la tarjeta." }
+      - { label: Fecha de publicación, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Borrador (no se publica), name: draft, widget: boolean, default: false }
+      - { label: Por qué la recomendamos, name: body, widget: markdown, required: false }
+
   - name: paginas
     icon: web
     label: Páginas fijas

@@ -1,7 +1,7 @@
 {{/* Ficha (fecha, lugar, horario, inscripción) y flyer, debajo del título. */}}
 {{ $p := .Params }}
 
-{{ if or $p.fecha_evento $p.lugar $p.modalidad $p.horario $p.estado $p.inscripcion }}
+{{ if or $p.fecha_evento $p.lugar $p.modalidad $p.horario $p.estado $p.inscripcion $p.tipo $p.autor $p.anio $p.enlace }}
   <div class="kairos-ficha">
     {{ with $p.estado }}<p class="kairos-estado">{{ . }}</p>{{ end }}
     <dl>
@@ -10,6 +10,9 @@
         <dt>Fecha</dt>
         <dd>{{ $t | time.Format ":date_full" }}, {{ $t | time.Format "15:04" }} h</dd>
       {{ end }}
+      {{ with $p.tipo }}<dt>Tipo</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with $p.autor }}<dt>{{ if eq $p.tipo "Película" }}Dirección{{ else }}Autor/a{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with $p.anio }}<dt>Año</dt><dd>{{ . }}</dd>{{ end }}
       {{ with $p.horario }}<dt>Horario</dt><dd>{{ . }}</dd>{{ end }}
       {{ with $p.modalidad }}<dt>Modalidad</dt><dd>{{ . }}</dd>{{ end }}
       {{ with $p.lugar }}<dt>Lugar</dt><dd>{{ . }}</dd>{{ end }}
@@ -17,16 +20,19 @@
     {{ with $p.inscripcion }}
       <a class="kairos-boton" href="{{ . }}" target="_blank" rel="noopener">Inscribirme</a>
     {{ end }}
+    {{ with $p.enlace }}
+      <a class="kairos-boton" href="{{ . }}" target="_blank" rel="noopener">Ver más</a>
+    {{ end }}
   </div>
 {{ end }}
 
-{{ if and (in (slice "charlas" "grupos") .Section) $p.featureimage }}
+{{ if and (in (slice "charlas" "grupos" "recomendaciones") .Section) $p.featureimage }}
   {{ $img := .Resources.Get $p.featureimage | default (resources.Get $p.featureimage) }}
   {{ with $img }}
     {{ $show := . }}
     {{ if gt .Width 1200 }}{{ $show = .Resize "1200x" }}{{ end }}
-    <a class="kairos-flyer" href="{{ .RelPermalink }}" target="_blank" title="Ver flyer en tamaño completo">
-      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="Flyer: {{ $.Title }}">
+    <a class="kairos-flyer{{ if eq $.Section "recomendaciones" }} kairos-flyer--portada{{ end }}" href="{{ .RelPermalink }}" target="_blank" title="Ver imagen en tamaño completo">
+      <img src="{{ $show.RelPermalink }}" width="{{ $show.Width }}" height="{{ $show.Height }}" alt="{{ $.Title }}">
     </a>
   {{ end }}
 {{ end }}
