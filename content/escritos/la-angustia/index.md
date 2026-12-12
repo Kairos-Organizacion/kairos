@@ -2,7 +2,7 @@
 title: La Angustia
 date: 2026-12-12T01:40:00
 description: ''
-featureimage: angustia.jpg
+featureimage: angustia.jpeg
 tags: []
 draft: false
 ---
