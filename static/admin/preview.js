@@ -179,6 +179,36 @@
     };
   }
 
+  // Campo propio "clave": se escribe oculto (••••) y tiene un botón para mostrarlo.
+  CMS.registerWidget('clave',
+    createClass({
+      render: function () {
+        var props = this.props;
+        var campo = h('input', {
+          type: 'password',
+          id: props.forID,
+          className: props.classNameWrapper,
+          value: props.value || '',
+          autoComplete: 'off',
+          style: { flex: '1 1 auto', minWidth: 0 },
+          onChange: function (e) { props.onChange(e.target.value); }
+        });
+        var boton = h('button', {
+          type: 'button',
+          style: { marginLeft: '0.5rem', padding: '0 0.8rem', cursor: 'pointer' },
+          onClick: function (e) {
+            var i = e.currentTarget.previousSibling;
+            var oculto = i.type === 'password';
+            i.type = oculto ? 'text' : 'password';
+            e.currentTarget.textContent = oculto ? 'Ocultar' : 'Mostrar';
+          }
+        }, 'Mostrar');
+        return h('div', { style: { display: 'flex', alignItems: 'stretch' } }, campo, boton);
+      }
+    }),
+    createClass({ render: function () { return h('span', {}, ''); } })
+  );
+
   CMS.registerPreviewStyle('/admin/preview.css');
   CMS.registerPreviewTemplate('inicio', segura(PreviewInicio));
   CMS.registerPreviewTemplate('apariencia', segura(PreviewApariencia));

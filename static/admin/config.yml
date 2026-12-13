@@ -223,4 +223,4 @@ collections:
           - { label: showBreadcrumbs, name: showBreadcrumbs, widget: hidden, default: false }
           - { label: Texto, name: body, widget: markdown }
           - { label: Título del formulario de contacto, name: formulario_titulo, widget: string, required: false, default: "Escribinos", hint: "Se muestra sólo si cargan la clave de abajo." }
-          - { label: Clave del formulario (Web3Forms), name: formulario_clave, widget: secret, required: false, hint: "La clave que llega por mail al registrarse en web3forms.com. Vacío = no se muestra el formulario." }
+          - { label: Clave del formulario (Web3Forms), name: formulario_clave, widget: clave, required: false, hint: "La clave que llega por mail al registrarse en web3forms.com. Vacío = no se muestra el formulario." }
