@@ -151,6 +151,26 @@
         h('p', { className: 'kp-note' }, 'Vista aproximada de la página.'))));
   }
 
+  // ---------- Nosotros (con formulario de contacto) ----------
+  function PreviewNosotros(props) {
+    var d = datos(props.entry);
+    var campo = function (txt, area) {
+      return h('div', { className: 'kp-campo' }, h('span', {}, txt), h('div', { className: 'kp-input' + (area ? ' kp-input--area' : '') }));
+    };
+    return h('div', { className: 'kp-root' }, h('div', { className: 'kp' },
+      navbar(),
+      h('div', { className: 'kp-page' },
+        h('h1', { className: 'kp-h1' }, d.title || 'Nosotros'),
+        h('div', { className: 'kp-body' }, props.widgetFor('body')),
+        d.formulario_clave
+          ? h('div', { className: 'kp-contacto' },
+              h('h2', {}, d.formulario_titulo || 'Escribinos'),
+              campo('Nombre'), campo('Email'), campo('Mensaje', true),
+              h('span', { className: 'kp-boton' }, 'Enviar'))
+          : h('p', { className: 'kp-note' }, 'El formulario de contacto aparece cuando cargás la clave de Web3Forms.'),
+        h('p', { className: 'kp-note' }, 'Vista aproximada de la página.'))));
+  }
+
   // Si algo falla al dibujar, se muestra el error en la vista previa (en vez de dejarla en blanco).
   function segura(fn) {
     return function (props) {
@@ -162,6 +182,7 @@
   CMS.registerPreviewStyle('/admin/preview.css');
   CMS.registerPreviewTemplate('inicio', segura(PreviewInicio));
   CMS.registerPreviewTemplate('apariencia', segura(PreviewApariencia));
+  CMS.registerPreviewTemplate('nosotros', segura(PreviewNosotros));
   ['escritos', 'charlas', 'videos', 'grupos', 'recomendaciones'].forEach(function (tipo) {
     CMS.registerPreviewTemplate(tipo, segura(function (props) { return pagina(tipo, props); }));
   });
