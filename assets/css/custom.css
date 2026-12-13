@@ -232,3 +232,18 @@ article:has(.kairos-seccion--recomendaciones) .article-content :is(p, li, blockq
 
 /* Escritos: un punto delante del título para distinguirlo del título de la sección */
 .k-escrito h3::before { content: "•"; color: var(--k-accent); margin-right: 0.55rem; }
+
+/* Formulario de contacto */
+.k-contacto { max-width: 36rem; margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--k-line); }
+.k-contacto h2 { margin: 0 0 1rem; font-size: 1.8rem; }
+.k-form { display: grid; gap: 1rem; }
+.k-form label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; }
+.k-form input[type="text"], .k-form input[type="email"], .k-form textarea {
+  font: inherit; font-weight: 400; padding: 0.65rem 0.8rem; border: 1px solid var(--k-line);
+  border-radius: 8px; background: rgb(var(--color-neutral)); color: inherit; width: 100%;
+}
+.k-form input:focus, .k-form textarea:focus { outline: 2px solid var(--k-accent); outline-offset: 1px; }
+.k-form button { justify-self: start; cursor: pointer; border: 0; }
+.k-form button:disabled { opacity: 0.6; cursor: wait; }
+.k-form__trampa { position: absolute; left: -9999px; }
+.k-form__estado { margin: 0; font-size: 0.95rem; min-height: 1.4em; }

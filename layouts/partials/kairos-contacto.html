@@ -1,0 +1,47 @@
+{{/* Formulario de contacto (Web3Forms). Aparece sólo si la página tiene `formulario_clave`. */}}
+{{ with .Params.formulario_clave }}
+<section class="k-contacto" id="contacto">
+  <h2>{{ $.Params.formulario_titulo | default "Escribinos" }}</h2>
+  <form id="k-form" class="k-form" novalidate>
+    <input type="hidden" name="access_key" value="{{ . }}">
+    <input type="hidden" name="subject" value="Mensaje desde el sitio de Kairós">
+    <input type="hidden" name="from_name" value="Sitio Kairós">
+    <input type="checkbox" name="botcheck" class="k-form__trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Nombre
+      <input type="text" name="name" required autocomplete="name">
+    </label>
+    <label>Email
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label>Mensaje
+      <textarea name="message" rows="5" required></textarea>
+    </label>
+    <button type="submit" class="kairos-boton">Enviar</button>
+    <p class="k-form__estado" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<script>
+(function () {
+  var f = document.getElementById('k-form');
+  if (!f) return;
+  var estado = f.querySelector('.k-form__estado');
+  var btn = f.querySelector('button');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.checkValidity()) { estado.textContent = 'Completá nombre, email y mensaje.'; return; }
+    btn.disabled = true; estado.textContent = 'Enviando…';
+    var datos = {};
+    new FormData(f).forEach(function (v, k) { datos[k] = v; });
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(datos)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) { f.reset(); estado.textContent = '¡Gracias! Recibimos tu mensaje y te respondemos pronto.'; }
+      else { estado.textContent = 'No se pudo enviar. Probá de nuevo en un rato.'; }
+      btn.disabled = false;
+    }).catch(function () { estado.textContent = 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; btn.disabled = false; });
+  });
+})();
+</script>
+{{ end }}
