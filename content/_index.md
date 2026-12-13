@@ -5,7 +5,7 @@ eyebrow: καιρός · el tiempo oportuno
 lema: Grupo de estudio de psicoanálisis.
 boton1_texto: Grupos de estudio
 boton1_link: /grupos/
-boton2_texto: Próximas charlas
+boton2_texto: Nuestras charlas
 boton2_link: /charlas/
 ---
 
